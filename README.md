@@ -90,7 +90,7 @@ An internet connection is required for update checks.
 
 ## Troubleshooting and Bug Reports
 
-If you encounter bugs, unexpected behavior or compatibility issues, please report them through the repository's [Issues](https://github.com/Frosty-Lumberjack/CAFTA/issues) page or over Captain Claw's discord server [Discord](https://discord.com/invite/eERu5uF).
+If you encounter bugs, unexpected behavior or compatibility issues, please report them through the repository's [Issues](https://github.com/Frosty-Lumberjack/CAFTA/issues) page or over Captain Claw's [Discord](https://discord.com/invite/eERu5uF) server.
 
 When reporting a problem, include:
 - Your Captain Claw and Crazy Hook versions.
