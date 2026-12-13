@@ -98,6 +98,23 @@ When reporting a problem, include:
 - A description of the issue and the steps required to reproduce it.
 - Relevant console output or error messages, if available.
 
+## Known Issues
+
+There is currently an issue on Crazy Hook 1.4.5.4 where custom levels that have a '-' character in their name won't be saved properly in `CustomSaves.lua` and throw an error when opening the custom level menu; this includes all CAFTA maps. To fix this, open `Assets/GAME/MODULES/lua_utils.lua` and replace the `GEN.EscapeMagicChars` function with this one:
+
+```lua
+GEN.EscapeMagicChars = function(str)
+    return (str:gsub("([%%^$()%*+%-%?%.%[%]])", "%%%1"))
+end
+```
+
+I would also suggest adding:
+```lua
+	collectgarbage("collect")
+	collectgarbage("collect")
+```
+inside `CrazyHook.lua`, at the bottom of the `_ch_reset` function (right after the line `mdl_exe.Camera[0] = nil`). From my testing, this fixes some of the native exception errors caused by opening and exiting a custom level with custom logics. This forces the garbage collection to clear everything that isn't needed and avoid missing references from being accessed (the native exception errors).
+
 ## Credits
 
 CAFTA is developed and maintained by Frosty-Lumberjack.
